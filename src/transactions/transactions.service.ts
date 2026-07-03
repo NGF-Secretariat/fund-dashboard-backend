@@ -72,9 +72,11 @@ export class TransactionsService {
       success: true,
       data: {
         ...savedTransaction,
+        accountNumber: account.accountNumber,
         account: {
           id: account.id,
           name: account.name,
+          accountNumber: account.accountNumber,
           currency: account.currency,
           bank: { id: account.bank.id, name: account.bank.name },
         },
@@ -84,7 +86,7 @@ export class TransactionsService {
 
   async findAll(options?: { startDate?: string; endDate?: string; limit?: number; page?: number, type?: string }) {
     const query = this.transactionsRepository.createQueryBuilder('transaction')
-      .leftJoinAndSelect('transaction.account', 'account', 'accountNumber')
+      .leftJoinAndSelect('transaction.account', 'account')
       .leftJoinAndSelect('account.currency', 'currency')
       .leftJoinAndSelect('account.bank', 'bank')
       .leftJoinAndSelect('transaction.createdBy', 'createdBy')
@@ -109,9 +111,11 @@ export class TransactionsService {
     // Map transactions to include bank name in account
     const data = transactions.map(t => ({
       ...t,
+      accountNumber: t.account?.accountNumber,
       account: {
         id: t.account.id,
         name: t.account.name,
+        accountNumber: t.account.accountNumber,
         currency: t.account.currency,
         bank: t.account.bank ? { id: t.account.bank.id, name: t.account.bank.name } : null,
       },
@@ -137,9 +141,11 @@ export class TransactionsService {
       success: true,
       data: {
         ...transaction,
+        accountNumber: transaction.account?.accountNumber,
         account: {
           id: transaction.account.id,
           name: transaction.account.name,
+          accountNumber: transaction.account.accountNumber,
           currency: transaction.account.currency,
           bank: transaction.account.bank ? { id: transaction.account.bank.id, name: transaction.account.bank.name } : null,
         },
