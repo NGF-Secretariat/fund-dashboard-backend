@@ -84,7 +84,7 @@ export class TransactionsService {
 
   async findAll(options?: { startDate?: string; endDate?: string; limit?: number; page?: number, type?: string }) {
     const query = this.transactionsRepository.createQueryBuilder('transaction')
-      .leftJoinAndSelect('transaction.account', 'account')
+      .leftJoinAndSelect('transaction.account', 'account', 'accountNumber')
       .leftJoinAndSelect('account.currency', 'currency')
       .leftJoinAndSelect('account.bank', 'bank')
       .leftJoinAndSelect('transaction.createdBy', 'createdBy')
