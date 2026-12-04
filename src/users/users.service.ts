@@ -12,7 +12,7 @@ export class UsersService {
     @InjectRepository(User)
     private usersRepository: Repository<User>,
     private passwordService: PasswordService,
-  ) {}
+  ) { }
 
   async create(createUserDto: CreateUserDto) {
     try {
@@ -24,7 +24,7 @@ export class UsersService {
 
       // Hash the password before saving
       const hashedPassword = await this.passwordService.hashPassword(createUserDto.password);
-      
+
       const user = this.usersRepository.create({
         name: createUserDto.name,
         email: createUserDto.email,
@@ -32,7 +32,7 @@ export class UsersService {
         passwordHash: hashedPassword,
       });
       const savedUser = await this.usersRepository.save(user);
-      
+
       // Return user without password
       const { passwordHash, ...userInfo } = savedUser;
       return { success: true, data: userInfo };
@@ -64,7 +64,7 @@ export class UsersService {
       if (!user) {
         throw new NotFoundException(`User with ID ${id} not found`);
       }
-      
+
       // Remove passwordHash from user
       const { passwordHash, ...userInfo } = user;
       return { success: true, data: userInfo };
@@ -99,7 +99,7 @@ export class UsersService {
       if (!user) {
         throw new NotFoundException(`User with ID ${id} not found`);
       }
-      
+
       await this.usersRepository.remove(user);
       const { passwordHash, ...userInfo } = user;
       return { success: true, data: userInfo };
@@ -117,17 +117,17 @@ export class UsersService {
       if (!user) {
         throw new UnauthorizedException('Invalid credentials');
       }
-      
+
       // Compare password with hashed password
       const isPasswordValid = await this.passwordService.comparePassword(
         loginDto.password,
         user.passwordHash
       );
-      
+
       if (!isPasswordValid) {
         throw new UnauthorizedException('Invalid credentials');
       }
-      
+
       // Return user info (omit passwordHash)
       const { passwordHash, ...userInfo } = user;
       return { success: true, data: userInfo };

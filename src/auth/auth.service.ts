@@ -14,7 +14,7 @@ export class AuthService {
     @InjectRepository(User)
     private usersRepository: Repository<User>,
     private jwtService: JwtService,
-  ) {}
+  ) { }
 
   async validateUser(email: string, password: string): Promise<any> {
     const user = await this.usersRepository.findOne({ where: { email } });
@@ -53,7 +53,7 @@ export class AuthService {
     }
 
     const hashedPassword = await bcrypt.hash(registerDto.password, 10);
-    
+
     const user = this.usersRepository.create({
       name: registerDto.name,
       email: registerDto.email,
@@ -87,6 +87,6 @@ export class AuthService {
 
     await this.usersRepository.save(user);
     const { passwordHash, ...result } = user;
-    return { message: 'Password reset successfully' , user: result};
+    return { message: 'Password reset successfully', user: result };
   }
 } 
